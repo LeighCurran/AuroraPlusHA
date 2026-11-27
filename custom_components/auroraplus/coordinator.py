@@ -92,6 +92,9 @@ class AuroraPlusDataCoordinator(DataUpdateCoordinator):
         for i in range(-1, -10, -1):
             await self._async_api_call(self.api.getday, "update(getday)", i)
             if not self.api.day["NoDataFlag"]:
+                _LOGGER.debug(
+                    f"AuroraPlusDataCoordinator: daily data at index {i}: {self.api.day}"
+                )
                 await self._async_api_call(self.api.getsummary, "update(getsummary)", i)
                 break
             _LOGGER.debug(f"No data at index {i}")
