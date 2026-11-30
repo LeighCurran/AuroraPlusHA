@@ -19,13 +19,13 @@ triggers:
   to:
   - Pending offer(s)
 - trigger: state
-  id: powerhour_ended
+  id: powerhour_started
   entity_id:
   - !input power_hour_sensor
   to:
   - Powerhour active
 - trigger: state
-  id: powerhour_started
+  id: powerhour_ended
   entity_id:
   - !input power_hour_sensor
   from:
@@ -45,6 +45,7 @@ actions:
       data:
         title: New Power Hour offer
         message: Go accept it at https://my.auroraenergy.com.au/.
+        notification_id: auroraplus_powerhour
   - conditions:
     - condition: trigger
       id:
@@ -53,9 +54,10 @@ actions:
     - action: persistent_notification.create
       metadata: {}
       data:
-        title: Power Hour “{{ trigger.attributes.to_state_next_event }}” starting
-        message: Ends in {{ time_until(trigger.to_state.attributes.next_event_date) }}
-          ({{ as_local(trigger.to_state.attributes.next_event_date) }}).
+        title: Power Hour “{{ trigger.from_state.attributes.next_event|default("unknown") }}” starting
+        message: Ends in {{ time_until(trigger.from_state.attributes.next_event_date|default(utcnow())) }}
+          ({{ as_local(trigger.from_state.attributes.next_event_date|default(utcnow())) }}).
+        notification_id: auroraplus_powerhour
   - conditions:
     - condition: trigger
       id:
@@ -64,5 +66,6 @@ actions:
     - action: persistent_notification.create
       metadata: {}
       data:
-        title: Power Hour “{{ trigger.attributes.from_state_next_event}}” ended
+        message: Power Hour “{{ trigger.from_state.attributes.next_event|default("unknown") }}” ended
+        notification_id: auroraplus_powerhour
 mode: single
