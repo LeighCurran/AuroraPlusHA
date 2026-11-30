@@ -55,8 +55,8 @@ actions:
       metadata: {}
       data:
         title: Power Hour “{{ trigger.from_state.attributes.next_event|default("unknown") }}” starting
-        message: Ends in {{ time_until(trigger.from_state.attributes.next_event_date|default(0)) }}
-          ({{ as_local(trigger.from_state.attributes.next_event_date|default(0)) }}).
+        message: Ends in {{ time_until(trigger.from_state.attributes.next_event_date|default(utcnow())) }}
+          ({{ as_local(trigger.from_state.attributes.next_event_date|default(utcnow())) }}).
         notification_id: auroraplus_powerhour
   - conditions:
     - condition: trigger
