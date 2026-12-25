@@ -7,3 +7,7 @@ pytest
 pytest-cov
 pytest-homeassistant-custom-component
 pytest-ruff
+
+# Pin due to [0].
+# [0] https://github.com/home-assistant/core/issues/199666
+habluetooth<10
