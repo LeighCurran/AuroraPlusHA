@@ -88,7 +88,7 @@ top-right.
 
 ## Running tests
 
-    $ pip install -r requirements.test.txt
+    $ pip install -r test-requirements.txt
     $ pytest
 
 

@@ -28,5 +28,5 @@ jobs:
 
       - name: Run Python Tests
         run: |
-          pip install -r requirements.test.txt
+          pip install -r test-requirements.txt
           python -m pytest --ruff
