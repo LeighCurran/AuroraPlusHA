@@ -18,7 +18,7 @@ async-interrupt==1.2.2
 atomicwrites-homeassistant==1.4.1
 attrs==26.1.0
 audioop-lts==0.2.2
-auroraplus @ git+https://github.com/LeighCurran/AuroraPlus@f8d173fb738639197b67cda4e9089933976f8e73
+auroraplus==1.7.0
 awesomeversion==25.8.0
 backoff==2.2.1
 bcrypt==5.0.0
