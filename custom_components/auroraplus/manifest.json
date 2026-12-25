@@ -11,7 +11,7 @@
   "loggers": [ "auroraplus" ],
   "requirements": [
       "auroraplus==1.7.0",
-      "homeassistant-historical-sensor==3.0.0a5"
+      "homeassistant-historical-sensor==3.0.0"
   ],
   "version": "2.2.5"
 }
