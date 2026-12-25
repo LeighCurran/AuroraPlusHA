@@ -2,6 +2,7 @@
   "domain": "auroraplus",
   "name": "Aurora+",
   "after_dependencies": ["recorder"],
+  "categories": ["energy"],
   "codeowners": ["@LeighCurran","@shtrom"],
   "config_flow": true,
   "documentation": "https://github.com/LeighCurran/AuroraPlusHA",
