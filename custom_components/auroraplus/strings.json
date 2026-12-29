@@ -1,7 +1,9 @@
 {
     "config": {
         "abort": {
-            "reauth_successful": "Successfully reauthenticated to Aurora+!"
+            "already_configured": "[%key:common::config_flow::abort::already_configured_account%]",
+            "reauth_successful": "Successfully reauthenticated to Aurora+!",
+            "unique_id_mismatch": "Service agreement ID mismatch. Did you log into the correct account?"
         },
         "error": {
             "auth": "An error occured while authenticating",
