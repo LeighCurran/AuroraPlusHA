@@ -28,15 +28,15 @@ def aurora_init(
 
         api.get_info()
 
-    except AuroraPlusAuthenticationError as e:
+    except (AuroraPlusAuthenticationError, ValueError) as e:
         raise ConfigEntryAuthFailed(
-            "aurora_init: Authentication failure on init"
+            f"aurora_init: Authentication failure on init: {e}"
         ) from e
     except HTTPError as e:
         status_code = e.response.status_code
         if status_code in [401, 403]:
             raise ConfigEntryAuthFailed(
-                "aurora_init: Authentication failure on init"
+                f"aurora_init: error during Authentication on init: {e}"
             ) from e
         raise ConfigEntryNotReady("aurora_init: HTTP error on init") from e
 
