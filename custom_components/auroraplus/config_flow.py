@@ -58,6 +58,9 @@ class AuroraPlusConfigFlow(config_entries.ConfigFlow, domain=DOMAIN):
             try:
                 token = json.loads(user_input.get(CONF_TOKEN))
             except json.JSONDecodeError:
+                token = None
+
+            if not isinstance(token, dict):
                 errors = {
                     "base": "json",
                 }
