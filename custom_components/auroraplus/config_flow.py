@@ -2,11 +2,15 @@ import json
 import logging
 from typing import Any
 
-import homeassistant.helpers.config_validation as cv
 import requests
 import voluptuous as vol
 from homeassistant import config_entries
 from homeassistant.exceptions import ConfigEntryAuthFailed
+from homeassistant.helpers.selector import (
+    TextSelector,
+    TextSelectorConfig,
+    TextSelectorType,
+)
 
 from .api import aurora_init
 from .const import (
@@ -20,7 +24,9 @@ _LOGGER = logging.getLogger(__name__)
 # PLATFORM_SCHEMA = PLATFORM_SCHEMA.extend(
 AUTH_SCHEMA = vol.Schema(
     {
-        vol.Required(CONF_TOKEN): cv.string,
+        vol.Required(CONF_TOKEN): TextSelector(
+            TextSelectorConfig(type=TextSelectorType.PASSWORD)
+        ),
     }
 )
 
