@@ -1,5 +1,5 @@
 # This should match the version in custom_components/auroraplus/manifest.json
-auroraplus == 1.7.0
+auroraplus == 1.7.2
 homeassistant-historical-sensor == 3.0.0
 
 # Test dependencies
