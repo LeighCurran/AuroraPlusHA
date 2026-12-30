@@ -26,7 +26,8 @@ jobs:
         with:
           python-version: '>=3.5'
 
+      - name: Install Python dependencies
+        run: pip install -r test-requirements.txt
+
       - name: Run Python Tests
-        run: |
-          pip install -r test-requirements.txt
-          python -m pytest --ruff
+        run: python -m pytest --ruff
